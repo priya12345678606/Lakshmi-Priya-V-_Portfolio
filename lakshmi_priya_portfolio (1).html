@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Lakshmi Priya V, B.Sc. Computer Science student.">
+  <title>Lakshmi Priya V | Portfolio</title>
+  <style>
+    :root {
+      --navy: #17365d;
+      --blue: #2563a6;
+      --pale: #eaf2fc;
+      --ink: #203047;
+      --muted: #63738a;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: #f5f8fd;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid #dce6f2;
+      backdrop-filter: blur(10px);
+    }
+    .nav {
+      max-width: 1080px; margin: auto; padding: 14px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .brand { color: var(--navy); font-weight: 800; letter-spacing: .3px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .nav-links a { text-decoration: none; color: #42546d; font-size: .92rem; }
+    .nav-links a:hover { color: var(--blue); }
+    .hero {
+      background: linear-gradient(135deg, #17365d, #245f9d);
+      color: white; padding: 86px 22px 78px;
+    }
+    .hero-inner {
+      max-width: 1080px; margin: auto;
+      display: grid; grid-template-columns: 1.5fr .8fr; gap: 42px; align-items: center;
+    }
+    .eyebrow {
+      display: inline-block; padding: 6px 12px; border: 1px solid #8eb7e6;
+      border-radius: 999px; color: #d9eaff; font-size: .82rem; letter-spacing: .5px;
+    }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.08; margin: 18px 0 12px; }
+    .hero h2 { color: #c7e0ff; font-size: clamp(1.2rem, 2.5vw, 1.65rem); font-weight: 600; margin: 0 0 16px; }
+    .hero p { max-width: 620px; color: #e6f0fc; font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .button {
+      display: inline-block; padding: 12px 19px; border-radius: 10px;
+      text-decoration: none; font-weight: 700; font-size: .94rem;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-light { background: #fff; color: var(--navy); }
+    .button-outline { border: 1px solid #c7e0ff; color: #fff; }
+    .button-outline:hover { background: rgba(255,255,255,.12); }
+    .hero-card {
+      min-height: 250px; border: 1px solid rgba(255,255,255,.3);
+      border-radius: 24px; background: rgba(255,255,255,.1);
+      display: grid; place-items: center; text-align: center; padding: 28px;
+    }
+    .monogram {
+      width: 132px; height: 132px; border-radius: 50%;
+      display: grid; place-items: center; margin: 0 auto 15px;
+      color: var(--navy); background: #fff; font-size: 2.6rem; font-weight: 800;
+      box-shadow: 0 14px 35px rgba(0,0,0,.16);
+    }
+    .hero-card strong { font-size: 1.1rem; }
+    .hero-card span { color: #d9eaff; font-size: .9rem; }
+    .container { max-width: 980px; margin: auto; padding: 0 22px; }
+    section { padding: 66px 0; }
+    .section-title { color: var(--navy); font-size: 2rem; margin: 0 0 10px; }
+    .section-intro { color: var(--muted); margin: 0 0 28px; }
+    .panel {
+      background: white; border: 1px solid #e1eaf4; border-radius: 18px;
+      padding: 28px; box-shadow: 0 8px 24px rgba(26,58,94,.05);
+    }
+    .education { display: flex; gap: 18px; align-items: flex-start; }
+    .icon {
+      flex: 0 0 52px; height: 52px; border-radius: 14px;
+      display: grid; place-items: center; color: var(--blue);
+      background: var(--pale); font-size: 1.45rem;
+    }
+    .education h3 { margin: 0 0 5px; color: var(--navy); }
+    .education p { margin: 3px 0; }
+    .tag-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .tag {
+      background: white; border: 1px solid #dce8f6; border-radius: 14px;
+      padding: 20px 14px; text-align: center; color: var(--navy); font-weight: 700;
+    }
+    .tag span { display: block; font-size: 1.5rem; margin-bottom: 5px; }
+    .objective { background: var(--pale); border-left: 5px solid var(--blue); }
+    .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .contact-item {
+      background: white; border: 1px solid #e1eaf4; border-radius: 14px;
+      padding: 18px; overflow-wrap: anywhere;
+    }
+    .contact-item strong { display: block; color: var(--navy); margin-bottom: 5px; }
+    .contact-item span { color: var(--muted); font-size: .93rem; }
+    footer { background: var(--navy); color: #dceaff; text-align: center; padding: 24px 18px; font-size: .9rem; }
+    @media (max-width: 720px) {
+      .nav { align-items: flex-start; flex-direction: column; }
+      .nav-links { gap: 12px; }
+      .hero { padding: 62px 0; }
+      .hero-inner { grid-template-columns: 1fr; gap: 28px; }
+      .hero-card { min-height: 210px; }
+      .tag-list { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; }
+      section { padding: 48px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Main navigation">
+      <div class="brand">LAKSHMI PRIYA V</div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#objective">Career Objective</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow">PERSONAL PORTFOLIO</span>
+          <h1>Hello, I'm<br>Lakshmi Priya V</h1>
+          <h2>B.Sc. Computer Science Student</h2>
+          <p>Aspiring IT professional, technology enthusiast, and lifelong learner. Welcome to my personal portfolio!</p>
+          <div class="hero-actions">
+            <a class="button button-light" href="#skills">Explore My Projects</a>
+            <a class="button button-outline" href="#contact">Get in Touch</a>
+          </div>
+        </div>
+        <div class="hero-card" aria-label="Portfolio introduction">
+          <div>
+            <div class="monogram" aria-hidden="true">LP</div>
+            <strong>Lakshmi Priya V</strong><br>
+            <span>Computer Science • 2nd Year</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <p class="section-intro">A little introduction about me.</p>
+        <div class="panel">
+          I am Lakshmi Priya V, a second-year B.Sc. Computer Science student at PSGR Krishnammal College for Women. I am interested in technology, programming, and learning new skills. I enjoy exploring computer science concepts and continuously improving my technical knowledge.
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <h2 class="section-title">Education</h2>
+        <p class="section-intro">My current academic journey.</p>
+        <div class="panel education">
+          <div class="icon" aria-hidden="true">🎓</div>
+          <div>
+            <h3>B.Sc. Computer Science</h3>
+            <p><strong>PSGR Krishnammal College for Women</strong></p>
+            <p>Currently pursuing 2nd Year</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">Technical Skills</h2>
+        <p class="section-intro">Programming languages and technologies I am learning.</p>
+        <div class="tag-list">
+          <div class="tag"><span aria-hidden="true">⌘</span>C Programming</div>
+          <div class="tag"><span aria-hidden="true">☕</span>Java</div>
+          <div class="tag"><span aria-hidden="true">▤</span>SQL</div>
+          <div class="tag"><span aria-hidden="true">🌐</span>HTML</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="objective">
+      <div class="container">
+        <h2 class="section-title">Career Objective</h2>
+        <p class="section-intro">My professional goal.</p>
+        <div class="panel objective">
+          To build a successful career in the IT industry by applying my computer science knowledge, developing my programming skills, and continuously learning new technologies.
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact Me</h2>
+        <p class="section-intro">Open to learning opportunities, technical collaboration, and internship opportunities.</p>
+        <div class="panel">
+          <p style="margin-top:0">Add your professional email, GitHub, and LinkedIn details here when you are ready.</p>
+          <div class="contact-grid">
+            <div class="contact-item"><strong>✉ Professional Email</strong><span>To be added</span></div>
+            <div class="contact-item"><strong>in LinkedIn</strong><span>To be added</span></div>
+            <div class="contact-item"><strong>⌘ GitHub</strong><span>To be added</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Lakshmi Priya V · Personal Portfolio</footer>
+</body>
+</html>
